@@ -17,8 +17,8 @@
   <meta name="twitter:card" content="summary">
   <link rel="icon" href="./resume-assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./resume-assets/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./resume-assets/style.css?v=20261114">
-  <link rel="stylesheet" href="./resume-assets/print.css?v=20261114" media="print">
+  <link rel="stylesheet" href="./resume-assets/style.css?v=20261201">
+  <link rel="stylesheet" href="./resume-assets/print.css?v=20261201" media="print">
   <script src="./resume-assets/main.js?v=20261114" defer></script>
 </head>
 <body>
@@ -44,7 +44,7 @@
           <div><dt>3년 6개월</dt><dd>보안 제품 시스템 엔지니어<br>2017.08 – 2021.01</dd></div>
         </dl>
         <p class="hero-stack">Python · FastAPI · Flask · PostgreSQL · MariaDB · SQLite · Docker · Linux</p>
-        <p class="hero-description">쿳션에서 실제 매장의 주문·장비 제어 백엔드를 개발·운영했고, 퇴사 후에는 LoL Discord 커뮤니티의 메인 봇과 웹 서비스 머미체크를 직접 개발·운영하고 있습니다. Codex·Claude Code 같은 AI 코딩 도구로 구현 속도를 높이되, 무엇을 검증할지 정하고 실제 동작은 직접 확인합니다.</p>
+        <p class="hero-description">쿳션에서 실제 매장과 해외 전시의 주문·장비 제어 백엔드를 개발·운영했고, 퇴사 후에는 LoL Discord 커뮤니티의 메인 봇과 웹 서비스 머미체크를 직접 개발·운영하고 있습니다. Codex·Claude Code 같은 AI 코딩 도구로 구현 속도를 높이되, 무엇을 검증할지 정하고 실제 동작은 직접 확인합니다.</p>
         <div class="hero-links">
           <a class="primary-link" href="mailto:c99@kakao.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>c99@kakao.com</a>
           <a class="print-link" href="https://github.com/c99-dev">github.com/c99-dev</a>
@@ -62,7 +62,7 @@
           <a href="#skills">사용 기술</a>
           <a href="#education">학력과 교육</a>
         </nav>
-        <p class="rail-note">2026년 11월 정리</p>
+        <p class="rail-note">2026년 12월 정리</p>
       </aside>
       <div class="resume-content">
         <section class="resume-section" id="experience" aria-labelledby="experience-title">
@@ -72,29 +72,33 @@
             <div class="entry-body"><div class="entry-title"><h3>쿳션</h3><span class="job-type">백엔드 개발자 · 프로</span></div>
               <div class="work">
                 <div class="work-head"><h4>바리스타 로봇 주문·제어 서버</h4><p>로봇·키오스크·조리사 앱·컨베이어를 연결하는 백엔드</p></div>
-                <p>서버를 <strong>1인 담당</strong>해 <strong>하루 200~300잔</strong>을 판매하는 매장의 운영을 지원했고, 매장·테스트·전시용 로봇 3대를 다뤘습니다.</p>
+                <p>서버를 <strong>1인 담당</strong>해 <strong>하루 200~300잔</strong>을 판매하는 매장과 해외 전시 세 곳의 운영을 지원했고, 매장·테스트·전시용 로봇 3대를 다뤘습니다.</p>
                 <ul class="achievement-list">
                   <li><strong>주문번호 중복 해결.</strong> 키오스크가 여러 대인 매장에서 거의 동시에 들어온 주문에 같은 주문번호가 발급되는 문제가 발생했습니다. 번호 조회와 증가를 한 트랜잭션으로 묶고 <code>SELECT FOR UPDATE</code>와 <code>rollback</code>을 적용한 뒤, 동시 주문 테스트와 실제 운영으로 확인했습니다.</li>
-                  <li><strong>로봇 통신 메시지 깨짐 해결.</strong> JAKA 로봇과 서버의 TCP 통신에서 메시지가 서로 붙거나 중간에 잘려 들어오는 문제가 있었습니다. 메시지 경계를 나누는 구분자가 없던 것이 원인이어서, 구분자를 두고 그 단위로 읽도록 바꿔 해결했습니다.</li>
-                  <li><strong>운영 대응.</strong> 디카페인 미지원 매장의 주문을 거절하도록 고치고, 서버 원격 재시작과 조리사 앱 복구 절차를 구현했습니다.</li>
+                  <li><strong>로봇 통신 메시지 깨짐 해결.</strong> 주문 누락과 작업 중복의 원인을 TCP 통신 로그에서 찾았습니다. JAKA 로봇과 주고받는 메시지가 서로 붙거나 잘려 들어오고 있어, 수신 버퍼를 두고 구분자 단위로 읽도록 바꿔 해결했습니다.</li>
+                  <li><strong>포터필터 오장착 감지.</strong> 퍽이 덜 닦인 포터필터가 커피머신에 잘못 끼워져 머신과 그리퍼가 손상되는 문제가 있었습니다. 장착·분리 구간의 관절 토크가 기준을 벗어나면 로봇 프로그램을 중단시키고 정지를 확인하게 했고, 이후 같은 손상은 다시 나지 않았습니다.</li>
+                  <li><strong>통신 오류 자동 복구.</strong> 로봇 통신 오류가 나면 제어함 전원을 확인하고 ROS 2 드라이버를 재시작한 뒤 연결을 새로 만들어 준비 상태를 확인하도록 구현했습니다. 매장과 전시에서 여러 차례 동작했습니다.</li>
+                  <li><strong>장비 연동.</strong> 서버가 Rosbridge로 ROS 2 드라이버의 서비스를 호출하고 토픽을 구독해 로봇을 제어하게 만들고, 캐비닛 전원과 입력 신호는 Modbus TCP로 연동했습니다. 장비 없이 서버 동작을 확인하도록 Modbus 신호 시뮬레이터를 만들었습니다.</li>
                   <li><strong>Flask에서 FastAPI로 전환.</strong> 로봇의 대용량 데이터 처리와 API 요청을 함께 처리하기에 Flask 멀티스레드 구조가 맞지 않다고 판단해 FastAPI/ASGI로 옮겼습니다. HTTP 응답·장비 상태·키오스크 서비스와 Socket.IO 중계를 확인하는 <strong>회귀 테스트 25건</strong>으로 기존 동작을 확인했고, 이후 DB도 PostgreSQL로 전환했습니다.</li>
+                  <li><strong>Docker 구성과 배포.</strong> 전환한 서버를 역할 7개로 나눠 띄우는 Docker Compose 구성과 역할별 healthcheck를 만들고, push하면 개발 서버에 반영되어 서비스가 재시작되는 배포 워크플로를 만들었습니다.</li>
+                  <li><strong>해외 전시 운영.</strong> CES(2026.01), NRA Show(2026.05), Viva Technology(2026.06)를 지원했습니다. Viva Technology에서는 AWS 서버와 Global Accelerator를 직접 구성하고 한국에서 원격으로 지원했습니다.</li>
                 </ul>
               </div>
               <div class="work">
                 <div class="work-head"><h4>로봇 모니터링 ADMIN API</h4><p>로봇의 실행 로그·상태·주문 통계를 중앙으로 모으는 FastAPI·PostgreSQL 백엔드</p></div>
                 <ul class="achievement-list">
                   <li><strong>초기 구조와 재전송.</strong> 초기 구조를 설계·개발했습니다. 제어 서버가 전송 지점을 cursor로 저장해, 실패하면 그 지점부터 재전송합니다.</li>
-                  <li><strong>식별·스키마.</strong> device_id 식별 체계와 Alembic 마이그레이션을 도입하고, 시간대 통일과 주문 통계 보정에 회귀 테스트를 붙였습니다.</li>
+                  <li><strong>증분 동기화와 스키마.</strong> 로봇 설정·장치 상태·주문 정보의 증분 동기화 API와 Upsert, Redis 기반 요청 속도 제한을 구현하고, device_id 식별 체계와 Alembic 마이그레이션을 도입했습니다.</li>
                 </ul>
               </div>
               <div class="work">
                 <div class="work-head"><h4>Pionoid</h4><p>여러 제조사의 로봇을 공통 API로 제어하기 위한 gateway</p></div>
                 <ul class="achievement-list">
-                  <li><strong>공통 API와 제조사별 gateway.</strong> 메인 Python gateway가 로봇 정보와 명령을 받아 제조사별 Docker SDK gateway로 전달하도록 연동하고, 제조사마다 다른 전원·서보·컨트롤러 처리를 공통 API에 맞췄습니다.</li>
-                  <li><strong>두산 C++ gateway와 AI 활용.</strong> C++ SDK가 필요한 두산 gateway는 AI 코드 생성으로 구현하고, 요구사항 정의와 계획 검토, 수정·빌드를 직접 했습니다. SDK 호출 결과뿐 아니라 상태 조회와 실물·시뮬레이터의 상태 변화로 동작을 검증했습니다.</li>
+                  <li><strong>제조사별 gateway와 연결 관리.</strong> 메인 Python gateway가 받은 명령을 제조사별 Docker SDK gateway로 전달하도록 연동하고, 제조사 6곳의 로봇 서비스에 세션 기반 연결 관리(Async Lock·타임아웃·자동 정리)를 적용했습니다. JAKA와 두산은 실물 로봇으로, 나머지 네 곳은 제조사 시뮬레이터로 동작을 확인했습니다.</li>
+                  <li><strong>두산 gateway와 AI 활용.</strong> C++ SDK가 필요한 두산 gateway는 AI로 구현하고, 요구사항 정의와 검토, 수정·빌드를 직접 했습니다.</li>
                 </ul>
               </div>
-              <p class="tech-line">Python, Flask, FastAPI, MariaDB, PostgreSQL, SQLAlchemy, Alembic, Docker, Socket.IO</p>
+              <p class="tech-line">Python, Flask, FastAPI, MariaDB, PostgreSQL, Redis, SQLAlchemy, Alembic, Docker, ROS 2(Rosbridge), Modbus TCP, Socket.IO, AWS</p>
             </div>
           </article>
           <article class="experience-entry compact-entry">
@@ -104,8 +108,7 @@
           <article class="experience-entry">
             <div class="entry-period"><time datetime="2017-08">2017.08</time> – <time datetime="2021-01">2021.01</time></div>
             <div class="entry-body"><div class="entry-title"><h3>조은아이앤에스</h3><span class="job-type">보안 제품 시스템 엔지니어</span></div><p>개인정보보호 DLP 솔루션 Blue X-ray와 이를 클라우드 서비스로 제공한 Cloud 제품의 구축·운영을 담당했습니다.</p>
-              <ul class="achievement-list"><li><strong>고객사별 정책과 기술 지원.</strong> 그룹웨어·이메일 첨부 예외, 파일 첨부 프로그램 화이트리스트, USB 등 이동식 매체의 예외 허용 정책을 설정하고 관리했습니다.</li><li><strong>클라우드 운영.</strong> Oracle Cloud 기반 DLP 서비스의 서버 장애 처리, 오류 패치와 모니터링을 수행했습니다.</li><li><strong>서버 설치 자동화.</strong> Linux/CentOS·Tomcat·OpenJDK 기반 서버를 설치·구성하고 RPM·Shell로 반복 설치 절차를 자동화했습니다.</li></ul>
-              <details><summary>HA 구성과 장애 전환은 어떻게 검증했나<span class="expand-symbol" aria-hidden="true"></span></summary><div class="detail-body"><p>고객사 한 곳에 가상 IP 1개·서버 2대의 Active/Standby HA와 CUBRID Master/Slave 동기화를 설정했습니다. 주 서버를 직접 내려 대기 서버로 전환되는지, DB 데이터가 유지되는지 확인했습니다. 시스템 구성 매뉴얼 작성에도 참여했습니다.</p></div></details>
+              <ul class="achievement-list"><li><strong>고객사별 정책과 기술 지원.</strong> 그룹웨어·이메일 첨부 예외, 프로그램 화이트리스트, 이동식 매체 예외 허용 정책을 설정하고 관리했습니다.</li><li><strong>클라우드 운영.</strong> Oracle Cloud 기반 DLP 서비스의 서버 장애 처리, 오류 패치와 모니터링을 수행했습니다.</li><li><strong>서버 설치 자동화.</strong> Linux/CentOS·Tomcat·OpenJDK 기반 서버를 설치·구성하고 RPM·Shell로 반복 설치 절차를 자동화했습니다.</li><li><strong>이중화와 장애 전환 검증.</strong> 고객사 한 곳에 가상 IP 1개·서버 2대의 Active/Standby 구성과 CUBRID Master/Slave 동기화를 설정하고, 주 서버를 직접 내려 대기 서버로 전환되는지와 DB 데이터가 유지되는지 확인했습니다.</li></ul>
               <p class="tech-line">Linux, CentOS, Oracle Cloud, CUBRID, Tomcat, OpenJDK, Shell, RPM</p>
             </div>
           </article>
@@ -114,16 +117,16 @@
           <div class="section-heading"><h2 id="projects-title">프로젝트</h2></div>
           <div class="project-group">
             <h3 class="project-group-title">운영 중인 개인 프로젝트</h3>
-            <article class="project-entry personal-project" id="bawige-bot"><header class="project-summary"><p class="project-period">2026.06 – 현재</p><p class="project-status">기존 봇을 이어받아 개발·운영</p></header><div class="project-body"><div class="project-head"><h4>바위게 봇</h4><p class="project-subtitle">LoL Discord 커뮤니티의 메인 운영 봇</p></div><p class="project-scale">국내 LoL Discord 커뮤니티 규모 2위 서버(서버원 약 4,500명)의 메인 봇 · 월 사용자 약 1,900명 · 명령·버튼 월 11만 회 이상 처리</p><ul class="achievement-list"><li><strong>경매 입찰 유실과 순서 문제 해결.</strong> 최대 40인 경매 내전에서 마감 직전에 접수된 입찰이 판정에서 빠지고, 이전 매물의 타이머가 다음 매물 상태를 덮어쓰는 문제가 있었습니다. 입찰을 접수 순서대로 판정하고 입찰 상태와 원장을 한 트랜잭션에 저장했으며, 동시 입찰과 저장 실패를 재현해 확인했습니다.</li><li><strong>버튼 응답 만료 해결.</strong> Discord 버튼은 3초 안에 응답하지 않으면 실패하는데, SQLite 정산이 이벤트 루프를 막아 응답이 늦어지는 문제가 있었습니다. 응답을 먼저 보낸 뒤 저장하도록 순서를 바꾸고 DB 작업을 worker thread로 옮겼습니다.</li><li><strong>재화와 결과의 정합성.</strong> 내전 결과·레이팅·포인트와 보상 지급을 SQLite 트랜잭션 하나로 확정하고, 결과 원장으로 중복 지급을 막았습니다.</li><li><strong>질의응답 채널을 학습하는 RAG.</strong> 관리자 답변이 달린 대화를 매주 Q&amp;A로 수집하고 원문이 수정·삭제되면 근거에서 제외하도록 고도화했습니다. 답변 근거 검증으로 비공개 정보와 폐지된 명령 안내를 막았습니다.</li></ul><p class="tech-line">Python, discord.py, SQLite, pytest, OpenAI API, Linux</p></div></article>
-            <article class="project-entry personal-project" id="murmycheck"><header class="project-summary"><p class="project-period">2026.10 – 현재</p><p class="project-status">개인 프로젝트 · 공개 서비스</p></header><div class="project-body"><div class="project-head"><h4>머미체크</h4><p class="project-subtitle">머더 미스터리 작품 검색과 플레이 기록 서비스</p></div><ul class="achievement-list"><li><strong>운영 구성.</strong> FastAPI·SQLite API를 Oracle Cloud의 Nginx·systemd로 운영하고, React 화면은 Cloudflare Pages로 배포했습니다.</li><li><strong>계정과 모임.</strong> Argon2 비밀번호 해시와 이메일 인증 복구를 갖춘 계정, 비로그인 기록의 계정 병합, 서버에서 인증하는 모임 기능을 구현했습니다.</li><li><strong>수집과 배포.</strong> 작품 정보 수집 worker와 출처 확인 절차를 만들고, GitHub Actions에서 백엔드 테스트를 통과한 변경만 배포하며 상태 확인에 실패하면 이전 코드로 되돌리도록 구성했습니다.</li></ul><p class="tech-line">Python, FastAPI, SQLite, React, TypeScript, Nginx, GitHub Actions, Oracle Cloud, Cloudflare Pages</p><div class="project-links"><a class="project-link" href="https://murmycheck.pages.dev/" target="_blank" rel="noopener noreferrer">머미체크 서비스 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
+            <article class="project-entry personal-project" id="bawige-bot"><header class="project-summary"><p class="project-period">2026.06 – 현재</p><p class="project-status">기존 봇을 이어받아 개발·운영</p></header><div class="project-body"><div class="project-head"><h4>바위게 봇</h4><p class="project-subtitle">LoL Discord 커뮤니티의 메인 운영 봇</p></div><p class="project-scale">국내 LoL Discord 커뮤니티 규모 2위 서버(서버원 약 4,500명)의 메인 봇 · 월 사용자 약 1,900명 · 명령·버튼 월 11만 회 이상 처리</p><ul class="achievement-list"><li><strong>경매 입찰 유실과 순서 문제 해결.</strong> 최대 40인 경매 내전에서 마감 직전에 접수된 입찰이 판정에서 빠지고, 이전 매물의 타이머가 다음 매물 상태를 덮어쓰는 문제가 있었습니다. 입찰을 접수 순서대로 판정하고 입찰 상태와 원장을 한 트랜잭션에 저장했으며, 동시 입찰과 저장 실패를 재현해 확인했습니다.</li><li><strong>버튼 응답 만료 해결.</strong> Discord 버튼은 3초 안에 응답하지 않으면 실패하는데, SQLite 정산이 이벤트 루프를 막아 응답이 늦어지는 문제가 있었습니다. 응답을 먼저 보낸 뒤 저장하도록 순서를 바꾸고 DB 작업을 worker thread로 옮겼습니다.</li><li class="screen-only"><strong>재화와 결과의 정합성.</strong> 내전 결과·레이팅·포인트와 보상 지급을 SQLite 트랜잭션 하나로 확정하고, 결과 원장으로 중복 지급을 막았습니다.</li><li><strong>질의응답 채널을 학습하는 RAG.</strong> 관리자 답변이 달린 대화를 매주 Q&amp;A로 수집하고 원문이 수정·삭제되면 근거에서 제외하도록 고도화했습니다. 답변 근거 검증으로 비공개 정보와 폐지된 명령 안내를 막았습니다.</li></ul><p class="tech-line">Python, discord.py, SQLite, pytest, OpenAI API, Linux</p></div></article>
+            <article class="project-entry personal-project" id="murmycheck"><header class="project-summary"><p class="project-period">2026.10 – 현재</p><p class="project-status">개인 프로젝트 · 공개 서비스</p></header><div class="project-body"><div class="project-head"><h4>머미체크</h4><p class="project-subtitle">머더 미스터리 작품 검색과 플레이 기록 서비스</p></div><ul class="achievement-list"><li><strong>운영 구성.</strong> FastAPI·SQLite API를 Oracle Cloud의 Nginx·systemd로 운영하고, React 화면은 Cloudflare Pages로 배포했습니다.</li><li class="screen-only"><strong>계정과 모임.</strong> Argon2 비밀번호 해시와 이메일 인증 복구를 갖춘 계정, 비로그인 기록의 계정 병합, 서버에서 인증하는 모임 기능을 구현했습니다.</li><li><strong>수집과 배포.</strong> 작품 정보 수집 worker와 출처 확인 절차를 만들고, GitHub Actions에서 백엔드 테스트를 통과한 변경만 배포하며 상태 확인에 실패하면 이전 코드로 되돌리도록 구성했습니다.</li></ul><p class="tech-line">Python, FastAPI, SQLite, React, TypeScript, Nginx, GitHub Actions, Oracle Cloud, Cloudflare Pages</p><div class="project-links"><a class="project-link" href="https://murmycheck.pages.dev/" target="_blank" rel="noopener noreferrer">머미체크 서비스 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
           </div>
           <div class="project-group">
             <h3 class="project-group-title">교육 팀 프로젝트</h3>
-            <article class="project-entry" id="aissue"><header class="project-summary"><p class="project-period">2025.04 – 2025.06</p><p class="project-status">SPC 생성형 AI 웹서비스 개발자 양성과정 · 팀 프로젝트</p></header><div class="project-body"><div class="project-head"><h4>AIssue</h4><p class="project-subtitle">GitHub 코드·이슈 분석 AI 서비스</p></div><ul class="achievement-list"><li><strong>검색과 분석.</strong> GitHub 코드를 수집·분할해 Gemini 임베딩과 FAISS 검색 결과를 모델에 전달하는 Flask 분석 기능을 구현하고, 인덱싱을 백그라운드 thread로 분리해 작업 상태를 먼저 반환하도록 했습니다.</li><li><strong>연동과 배포.</strong> Express API와 Flask 분석 기능을 연동하고, React·Express·Flask에 GitHub Actions 배포 workflow를 추가했습니다.</li></ul><p class="tech-line">Python, Flask, Express, React, Gemini API, FAISS, GitHub Actions</p><div class="project-links"><a class="project-link" href="https://github.com/c99-dev/AIssue-Overview" target="_blank" rel="noopener noreferrer">AIssue 코드 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
+            <article class="project-entry screen-only" id="aissue"><header class="project-summary"><p class="project-period">2025.04 – 2025.06</p><p class="project-status">SPC 생성형 AI 웹서비스 개발자 양성과정 · 팀 프로젝트</p></header><div class="project-body"><div class="project-head"><h4>AIssue</h4><p class="project-subtitle">GitHub 코드·이슈 분석 AI 서비스</p></div><ul class="achievement-list"><li><strong>검색과 분석.</strong> GitHub 코드를 수집·분할해 Gemini 임베딩과 FAISS 검색 결과를 모델에 전달하는 Flask 분석 기능을 구현하고, 인덱싱을 백그라운드 thread로 분리해 작업 상태를 먼저 반환하도록 했습니다.</li><li><strong>연동과 배포.</strong> Express API와 Flask 분석 기능을 연동하고, React·Express·Flask에 GitHub Actions 배포 workflow를 추가했습니다.</li></ul><p class="tech-line">Python, Flask, Express, React, Gemini API, FAISS, GitHub Actions</p><div class="project-links"><a class="project-link" href="https://github.com/c99-dev/AIssue-Overview" target="_blank" rel="noopener noreferrer">AIssue 코드 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
             <article class="project-entry" id="japari"><header class="project-summary"><p class="project-period">2022.11 – 2022.12</p><p class="project-status">네이버 부스트캠프 웹·모바일 7기 · 4인 팀 프로젝트</p></header><div class="project-body"><div class="project-head"><h4>Japari</h4><p class="project-subtitle">실시간 화상 게임 서비스</p></div><ul class="achievement-list"><li><strong>소켓 처리.</strong> 소켓 상태와 송수신 모듈을 분리하고 채팅 송신과 진행 중 게임방 입장 제한을 구현했습니다.</li><li><strong>종료 순서.</strong> 참여 인원이 부족하면 Redis 데이터를 삭제한 뒤 게임 종료 이벤트를 보내도록 순서를 보완했습니다.</li></ul><p class="tech-line">TypeScript, React, NestJS, Socket.IO, Redis, WebRTC, mediasoup</p><div class="project-links"><a class="project-link" href="https://github.com/boostcampwm-2022/web36-Japari" target="_blank" rel="noopener noreferrer">Japari 코드 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a><a class="project-link" href="https://github.com/boostcampwm-2022/web36-Japari/wiki" target="_blank" rel="noopener noreferrer">Japari 개발 기록<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
           </div>
         </section>
-        <section class="resume-section" id="skills" aria-labelledby="skills-title"><div class="section-heading"><h2 id="skills-title">사용 기술</h2></div><dl class="skills-list"><div><dt>백엔드 · 데이터</dt><dd><strong>Python, Flask, FastAPI</strong><span>MariaDB, PostgreSQL, SQLite, SQLAlchemy Core, Alembic, pytest</span></dd></div><div><dt>시스템 · 운영</dt><dd><strong>Linux, Docker, Git</strong><span>GitHub Actions, Nginx, systemd, Oracle Cloud, Cloudflare Pages, Shell</span></dd></div><div><dt>웹 · 실시간 통신</dt><dd><strong>TypeScript, React, Socket.IO</strong><span>NestJS, Redis, WebRTC/mediasoup</span></dd></div></dl></section>
+        <section class="resume-section" id="skills" aria-labelledby="skills-title"><div class="section-heading"><h2 id="skills-title">사용 기술</h2></div><dl class="skills-list"><div><dt>백엔드 · 데이터</dt><dd><strong>Python, Flask, FastAPI</strong><span>MariaDB, PostgreSQL, SQLite, SQLAlchemy Core, Alembic, pytest</span></dd></div><div><dt>시스템 · 운영</dt><dd><strong>Linux, Docker, Git</strong><span>GitHub Actions, Nginx, systemd, AWS, Oracle Cloud, Cloudflare Pages, Shell</span></dd></div><div><dt>장비 · 실시간 통신</dt><dd><strong>Socket.IO, ROS 2(Rosbridge), Modbus TCP</strong><span>TCP 소켓, Redis, WebRTC/mediasoup</span></dd></div><div><dt>웹</dt><dd><strong>TypeScript, React</strong><span>NestJS</span></dd></div></dl></section>
         <section class="resume-section education-section" id="education" aria-labelledby="education-title"><div class="section-heading"><h2 id="education-title">학력과 교육</h2></div><div class="education-list"><article><span>2018.03 – 2022.02</span><div><h3>한양사이버대학교</h3><p>해킹보안학과 학사 · 재직 중 병행</p></div></article><article><span>2025.04 – 2025.06</span><div><h3>한국소프트웨어저작권협회</h3><p>생성형 AI 기반 실용 웹서비스 개발자 양성과정</p></div></article><article><span>2022.07 – 2022.12</span><div><h3>네이버 커넥트재단</h3><p>부스트캠프 웹·모바일 7기</p></div></article><article><span>2021.09 – 2022.03</span><div><h3>엘리스</h3><p>AI 트랙 3기</p></div></article></div><h3 class="project-group-title certificates-title">자격</h3><div class="education-list"><article><span>2024.12</span><div><h3>정보처리기사</h3><p>한국산업인력공단</p></div></article><article><span>2024.09</span><div><h3>SQL 개발자(SQLD)</h3><p>한국데이터산업진흥원</p></div></article></div></section>
         <footer class="page-footer"><div><p>더 자세한 이야기는 메일로 나눌 수 있습니다.</p><a href="mailto:c99@kakao.com">c99@kakao.com</a></div><div class="footer-meta"><span>© 2026 최성호</span><a href="#top">맨 위로</a></div></footer>
       </div>

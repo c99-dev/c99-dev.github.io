@@ -80,7 +80,8 @@ a {
   color: var(--accent);
 }
 
-/* 접힌 상세는 웹에서만 보여 주고 인쇄본은 2쪽에 맞춥니다. */
+/* 접힌 상세와 screen-only 항목은 웹에서만 보여 주고 인쇄본은 2쪽에 맞춥니다. */
+.screen-only,
 .site-header,
 .section-rail,
 .skip-link,
