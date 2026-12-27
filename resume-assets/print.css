@@ -202,7 +202,7 @@ details,
 }
 
 .resume-section + .resume-section {
-  margin-top: 3.4mm;
+  margin-top: 3mm;
 }
 
 .resume-section h2 {
@@ -212,7 +212,7 @@ details,
 }
 
 .section-heading {
-  margin-bottom: 2mm;
+  margin-bottom: 1.6mm;
   border-bottom: .8pt solid var(--rule);
 }
 
@@ -283,7 +283,7 @@ details,
 }
 
 .achievement-list li + li {
-  margin-top: .8mm;
+  margin-top: .6mm;
 }
 
 .tech-line {
@@ -305,7 +305,7 @@ code {
 }
 
 .project-group + .project-group {
-  margin-top: 3mm;
+  margin-top: 2.4mm;
   padding-top: 0;
   border-top: 0;
 }
@@ -318,7 +318,7 @@ code {
 }
 
 .project-entry + .project-entry {
-  margin-top: 2.5mm;
+  margin-top: 2.2mm;
   padding-top: 0;
   border-top: 0;
 }
@@ -395,15 +395,15 @@ code {
 .project-body .achievement-list {
   font-size: 9.3pt;
   line-height: 1.5;
-  margin-top: 1.3mm;
+  margin-top: 1.1mm;
 }
 
 .project-body .achievement-list li + li {
-  margin-top: .8mm;
+  margin-top: .6mm;
 }
 
 .project-body .tech-line {
-  margin-top: 1.3mm;
+  margin-top: 1.1mm;
 }
 
 .project-link {
@@ -417,7 +417,7 @@ code {
 .skills-list > div {
   grid-template-columns: 30mm minmax(0, 1fr);
   gap: 4mm;
-  padding: 1mm 0;
+  padding: .7mm 0;
 }
 
 .skills-list dt,
