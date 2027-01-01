@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
   <title>최성호 | Python 백엔드 개발자</title>
-  <meta name="description" content="최성호의 경력과 프로젝트. Python 백엔드, 주문·로봇 제어 API, Discord 커뮤니티 봇과 웹 서비스 운영 경험을 소개합니다.">
+  <meta name="description" content="최성호의 경력과 프로젝트. Python 백엔드, 주문·로봇 제어 API, 웹 서비스 운영 경험을 소개합니다.">
   <link rel="canonical" href="https://c99-dev.github.io/">
   <meta property="og:type" content="profile">
   <meta property="og:locale" content="ko_KR">
   <meta property="og:title" content="최성호 | Python 백엔드 개발자">
-  <meta property="og:description" content="실제 매장의 주문·장비 제어 백엔드를 개발했고, 지금은 Discord 커뮤니티 봇과 웹 서비스를 운영합니다. 경력과 프로젝트, 직접 해결한 문제를 정리합니다.">
+  <meta property="og:description" content="실제 매장의 주문·장비 제어 백엔드를 개발했고, 지금은 웹 서비스를 운영합니다. 경력과 프로젝트, 직접 해결한 문제를 정리합니다.">
   <meta property="og:url" content="https://c99-dev.github.io/">
   <meta property="og:image" content="https://c99-dev.github.io/resume-assets/profile.jpg">
   <meta property="og:image:alt" content="최성호 프로필 사진">
@@ -40,11 +40,11 @@
         <dl class="facts">
           <div><dt>약 1년</dt><dd>백엔드 개발 · 쿳션<br>2025.08 – 2026.06</dd></div>
           <div><dt>하루 수백 잔</dt><dd>매장의 주문·로봇 제어<br>백엔드 1인 담당</dd></div>
-          <div><dt>월 11만 회+</dt><dd>Discord 봇의 명령·버튼 처리<br>월 사용자 약 1,900명</dd></div>
+          <div><dt>공개 서비스</dt><dd>머미체크 기획부터 배포까지<br>1인 개발·운영</dd></div>
           <div><dt>3년 6개월</dt><dd>보안 제품 시스템 엔지니어<br>2017.08 – 2021.01</dd></div>
         </dl>
         <p class="hero-stack">Python · FastAPI · Flask · PostgreSQL · MariaDB · SQLite · Docker · Linux</p>
-        <p class="hero-description">쿳션에서 실제 매장과 해외 전시의 주문·장비 제어 백엔드를 개발·운영했고, 퇴사 후에는 LoL Discord 커뮤니티의 메인 봇과 웹 서비스 머미체크를 직접 개발·운영하고 있습니다. Codex·Claude Code 같은 AI 코딩 도구로 구현 속도를 높이되, 무엇을 검증할지 정하고 실제 동작은 직접 확인합니다.</p>
+        <p class="hero-description">쿳션에서 실제 매장과 해외 전시의 주문·장비 제어 백엔드를 개발·운영했고, 퇴사 후에는 웹 서비스 머미체크를 기획부터 배포까지 혼자 만들어 운영하고 있습니다. Codex·Claude Code 같은 AI 코딩 도구로 구현 속도를 높이되, 무엇을 검증할지 정하고 실제 동작은 직접 확인합니다.</p>
         <div class="hero-links">
           <a class="primary-link" href="mailto:c99@kakao.com"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>c99@kakao.com</a>
           <a class="print-link" href="https://github.com/c99-dev">github.com/c99-dev</a>
@@ -117,8 +117,7 @@
           <div class="section-heading"><h2 id="projects-title">프로젝트</h2></div>
           <div class="project-group">
             <h3 class="project-group-title">운영 중인 개인 프로젝트</h3>
-            <article class="project-entry personal-project" id="bawige-bot"><header class="project-summary"><p class="project-period">2026.06 – 현재</p><p class="project-status">기존 봇을 이어받아 개발·운영</p></header><div class="project-body"><div class="project-head"><h4>바위게 봇</h4><p class="project-subtitle">LoL Discord 커뮤니티의 메인 운영 봇</p></div><p class="project-scale">국내 LoL Discord 커뮤니티 규모 2위 서버(서버원 약 4,500명)의 메인 봇 · 월 사용자 약 1,900명 · 명령·버튼 월 11만 회 이상 처리</p><ul class="achievement-list"><li><strong>경매 입찰 유실과 순서 문제 해결.</strong> 최대 40인 경매 내전에서 마감 직전에 접수된 입찰이 판정에서 빠지고, 이전 매물의 타이머가 다음 매물 상태를 덮어쓰는 문제가 있었습니다. 입찰을 접수 순서대로 판정하고 입찰 상태와 원장을 한 트랜잭션에 저장했으며, 동시 입찰과 저장 실패를 재현해 확인했습니다.</li><li><strong>버튼 응답 만료 해결.</strong> Discord 버튼은 3초 안에 응답하지 않으면 실패하는데, SQLite 정산이 이벤트 루프를 막아 응답이 늦어지는 문제가 있었습니다. 응답을 먼저 보낸 뒤 저장하도록 순서를 바꾸고 DB 작업을 worker thread로 옮겼습니다.</li><li class="screen-only"><strong>재화와 결과의 정합성.</strong> 내전 결과·레이팅·포인트와 보상 지급을 SQLite 트랜잭션 하나로 확정하고, 결과 원장으로 중복 지급을 막았습니다.</li><li><strong>질의응답 채널을 학습하는 RAG.</strong> 관리자 답변이 달린 대화를 매주 Q&amp;A로 수집하고 원문이 수정·삭제되면 근거에서 제외하도록 고도화했습니다. 답변 근거 검증으로 비공개 정보와 폐지된 명령 안내를 막았습니다.</li></ul><p class="tech-line">Python, discord.py, SQLite, pytest, OpenAI API, Linux</p></div></article>
-            <article class="project-entry personal-project" id="murmycheck"><header class="project-summary"><p class="project-period">2026.10 – 현재</p><p class="project-status">개인 프로젝트 · 공개 서비스</p></header><div class="project-body"><div class="project-head"><h4>머미체크</h4><p class="project-subtitle">머더 미스터리 작품 검색과 플레이 기록 서비스</p></div><ul class="achievement-list"><li><strong>운영 구성.</strong> FastAPI·SQLite API를 Oracle Cloud의 Nginx·systemd로 운영하고, React 화면은 Cloudflare Pages로 배포했습니다.</li><li class="screen-only"><strong>계정과 모임.</strong> Argon2 비밀번호 해시와 이메일 인증 복구를 갖춘 계정, 비로그인 기록의 계정 병합, 서버에서 인증하는 모임 기능을 구현했습니다.</li><li><strong>수집과 배포.</strong> 작품 정보 수집 worker와 출처 확인 절차를 만들고, GitHub Actions에서 백엔드 테스트를 통과한 변경만 배포하며 상태 확인에 실패하면 이전 코드로 되돌리도록 구성했습니다.</li></ul><p class="tech-line">Python, FastAPI, SQLite, React, TypeScript, Nginx, GitHub Actions, Oracle Cloud, Cloudflare Pages</p><div class="project-links"><a class="project-link" href="https://murmycheck.pages.dev/" target="_blank" rel="noopener noreferrer">머미체크 서비스 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
+            <article class="project-entry personal-project" id="murmycheck"><header class="project-summary"><p class="project-period">2026.10 – 현재</p><p class="project-status">개인 프로젝트 · 공개 서비스</p></header><div class="project-body"><div class="project-head"><h4>머미체크</h4><p class="project-subtitle">머더 미스터리 작품 검색과 플레이 기록 서비스</p></div><ul class="achievement-list"><li><strong>운영 구성.</strong> FastAPI·SQLite API를 Oracle Cloud의 Nginx·systemd로 운영하고, React 화면은 Cloudflare Pages로 배포했습니다.</li><li><strong>계정과 모임.</strong> Argon2 비밀번호 해시와 이메일 인증 복구를 갖춘 계정, 비로그인 기록의 계정 병합, 서버에서 인증하는 모임 기능을 구현했습니다.</li><li><strong>수집과 배포.</strong> 작품 정보 수집 worker와 출처 확인 절차를 만들고, GitHub Actions에서 백엔드 테스트를 통과한 변경만 배포하며 상태 확인에 실패하면 이전 코드로 되돌리도록 구성했습니다.</li></ul><p class="tech-line">Python, FastAPI, SQLite, React, TypeScript, Nginx, GitHub Actions, Oracle Cloud, Cloudflare Pages</p><div class="project-links"><a class="project-link" href="https://murmycheck.pages.dev/" target="_blank" rel="noopener noreferrer">머미체크 서비스 보기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3h7v7M10 14 21 3M21 14v7H3V3h7"/></svg></a></div></div></article>
           </div>
           <div class="project-group">
             <h3 class="project-group-title">교육 팀 프로젝트</h3>
